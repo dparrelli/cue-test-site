@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>{post.data.title}</title><meta name="description" content={post.data.description} /><meta name="robots" content="noindex" /></head>
+  <body>
+    <article>
+      <h1>{post.data.title}</h1>
+      <p><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toISOString().slice(0, 10)}</time></p>
+      {post.data.image && <img src={post.data.image} alt={post.data.imageAlt ?? ""} />}
+      <Content />
+    </article>
+  </body>
+</html>
