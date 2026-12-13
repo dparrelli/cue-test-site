@@ -1,5 +1,6 @@
 ---
 title: "A failed build test"
+description: "A test article whose build failed until this description was added."
 publishedAt: 2026-12-13
 category: "news"
 ---
